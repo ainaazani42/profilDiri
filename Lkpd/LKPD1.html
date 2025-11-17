@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head> 
+<meta charset="UTF-8">
+<meta name="viewsport" content="width=device-width, initial-scale=1.0">
+<title>Bilangan Terbesar</title>
+</head>
+<body>
+<h2>Cari Bilangan Terbesar Dari 3 Angka </h2>
+<label for="A">Bilangan A:</label>
+<input type="number" id="A" value="10">
+<br>
+<label for="B">Bilangan B:</label>
+<input type="number" id="B" value="30">
+<br>
+<label for="C">Bilangan C:</label>
+<input type="number" id="C" value="50">
+<br>
+
+<button onclick="cariTerbesar()">Cari Terbesar</button>
+
+<div id="Hasil">Hasil:</div>
+
+<br>
+<h4>Nama= Aina Azani Prasanti<br>
+    Rombel= PPLG X-1<br>
+	Rayon= Sukasari 1<br></h4>
+	
+	<script>
+	   function cariTerbesar() {
+	   // 1. Ambil nilai input dan konversi ke Angka
+	   let A = parseFloat (document.getElementById('A').value) || 0;
+	   let B = parseFloat (document.getElementById('B').value) || 0;
+	   let C = parseFloat (document.getElementById('C').value) || 0;
+	   
+	   let MAX; //variabel untuk menyimpan nilai Terbesar
+	   
+	   // 2. logika perbandingan menggunakan  if-else
+	   // asumsi awal: A adalah yang Terbesar
+	   MAX = A;
+	   
+	   //Bandingkan dengan b
+	   if (B > MAX) {
+	      MAX = B;
+	    }
+		
+	  // Bandingkan dengan c
+	  if (C > MAX) {
+	      MAX = C;
+       }
+	   
+	   // 3. Tampilkan hasil
+	   document.getElementById('Hasil').innerText=
+	   `Bilangan Terbesar Adalah: ${MAX}`;
+	   
+	   }
+		</script>
+		</body>
+		</html>
+	   

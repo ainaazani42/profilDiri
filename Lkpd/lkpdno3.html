@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konversi Detik ke Jam Menit Detik</title>
+    <link rel="stylesheet" href="lkpdno3.css">
+</head>
+<body>
+
+    <h2>Konversi Total Detik ke Jam : Menit : Detik</h2>
+
+    <label>Masukkan total detik:</label>
+    <input type="number" id="totalDetik" placeholder="contoh: 5440">
+    <br><br>
+
+    <button onclick="konversi()">Konversi</button>
+    <button onclick="resetForm()">Bersihkan</button>
+
+    <p id="hasil"></p>
+    <p id="error" style="color:red;"></p>
+
+    <script>
+        function konversi() {
+            document.getElementById("error").innerHTML = "";
+            document.getElementById("hasil").innerHTML = "";
+
+            let total = document.getElementById("totalDetik").value;
+
+            if (total === "" || total < 0) {
+                document.getElementById("error").innerHTML = "Masukkan jumlah detik yang valid!";
+                return;
+            }
+
+            total = parseInt(total);
+
+            let jam = Math.floor(total / 3600);
+            let sisa = total % 3600;
+            let menit = Math.floor(sisa / 60);
+            let detik = sisa % 60;
+
+            document.getElementById("hasil").innerHTML =
+                jam + " jam " + menit + " menit " + detik + " detik";
+        }
+
+        function resetForm() {
+            document.getElementById("totalDetik").value = "";
+            document.getElementById("hasil").innerHTML = "";
+            document.getElementById("error").innerHTML = "";
+        }
+    </script>
+
+</body>
+</html>

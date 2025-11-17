@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Hitung Gaji Karyawan</title>
+    </head>
+<body>
+    <h2>Mencari Gaji Karyawan</h2>
+
+    <label>Nama Karyawan</label>
+    <input type="text" id="nama" value="Gloryyy">
+    <br>
+    <label>Gaji Pokok</label>
+    <input type="number" id="gaji_pokok" value="3000000">
+    <br> 
+    <button onclick="hitungsemua()">Hitung</button>
+    <div id="Hasil">Hasil:</div>
+    <br>
+    <h4>
+        <img src="image 1.jpg" width=100 height=100><br> 
+        Nama: Aina Azani prasanti<br>
+        Rombel: PPLG X-1<br>
+        Rayon: Sukasari 1<br>
+
+    </h4>
+
+    <script>
+        function hitungsemua() {
+            const nama = document.getElementById('nama').value;
+            const gaji_pokok = parseFloat(document.getElementById('gaji_pokok').value);
+
+            const tunj = 0.2 * gaji_pokok;
+            const pajak = 0.15 * (gaji_pokok + tunj);
+            const gaji_bersih = gaji_pokok + tunj - pajak;
+
+            document.getElementById('Hasil').innerHTML =
+            `Nama: <b>${nama}</b><br>
+            Gaji Pokok: <b>Rp${gaji_pokok.toLocaleString('id-ID')}</b>
+            <br>
+            Tunjangan:<b>Rp${tunj.toLocaleString('id-ID')}</b><br>
+            Pajak: <b>Rp${pajak.toLocaleString('id-ID')}</b><br>
+            Gaji Bersih: <b>Rp<u>${gaji_bersih.toLocaleString('id-ID')}</u></b>`;
+
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nilai Rata-Rata</title>
+</head>
+<body>
+<h2>Nilai Rata-Rata Iqbal</h2>
+
+<label for="MTK">Nilai MTK:</label>
+<input type="number" id="MTK" value="82">
+<br>
+
+<label for="PABP">Nilai PABP:</label>
+<input type="number" id="PABP" value="70">
+<br>
+
+<label for="DPK">Nilai DPK:</label>
+<input type="number" id="DPK" value="77">
+<br>
+
+<button onclick="hitungRata()">Hitung</button>
+
+<div id="Hasil">Hasil:</div>
+
+<script>
+function hitungRata() {
+  const MTK = parseFloat(document.getElementById('MTK').value);
+  const PABP = parseFloat(document.getElementById('PABP').value);
+  const DPK = parseFloat(document.getElementById('DPK').value);
+
+  if (PABP < 0 || PABP > 100 || MTK < 0 || MTK > 100 || DPK < 0 || DPK > 100) {
+    document.getElementById('Hasil').innerHTML = "Nilai harus antara 0-100!";
+    return;
+  }
+
+  const rataRata = (MTK + PABP + DPK) / 3;
+  let grade = '';
+
+  if (rataRata >= 80) grade = 'A';
+  else if (rataRata >= 75) grade = 'B';
+  else if (rataRata >= 65) grade = 'C';
+  else if (rataRata >= 45) grade = 'D';
+  else grade = 'E';
+
+  document.getElementById('Hasil').innerHTML =
+    `Rata-rata: <b>${rataRata.toFixed(2)}</b><br>Grade: <b>${grade}</b>`;
+}
+</script>
+</body>
+</html>
